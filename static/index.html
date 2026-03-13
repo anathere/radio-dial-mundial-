@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Dial Mundial</title>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:Arial;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+height:100vh;
+}
+
+#dial{
+width:200px;
+height:200px;
+border-radius:50%;
+background:#444;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+transition: transform 0.8s ease;
+}
+
+#pointer{
+width:10px;
+height:80px;
+background:white;
+}
+
+#info{
+margin-top:30px;
+font-size:18px;
+text-align:center;
+}
+
+audio{
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📻 Dial Mundial</h1>
+
+<div id="dial" onclick="girarDial()">
+<div id="pointer"></div>
+</div>
+
+<div id="info">
+Toca el dial para escuchar una radio del mundo
+</div>
+
+<audio id="player" controls autoplay></audio>
+
+<script>
+
+let angle = 0
+
+async function girarDial(){
+
+angle += Math.random()*180
+
+document.getElementById("dial").style.transform =
+"rotate("+angle+"deg)"
+
+const res = await fetch("/random-radio")
+
+const data = await res.json()
+
+document.getElementById("info").innerText =
+data.name + " - " + data.city + ", " + data.country
+
+const player = document.getElementById("player")
+
+player.src = data.stream
+
+player.play()
+
+}
+
+</script>
+
+</body>
+</html>
