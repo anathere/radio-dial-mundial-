@@ -1,49 +1,91 @@
+
 <!DOCTYPE html>
 <html>
 
 <head>
+
 <meta charset="UTF-8">
-<title>Dial Mundial</title>
+
+<title>Simon International Dial</title>
 
 <style>
 
 body{
-background:#111;
+background: radial-gradient(circle,#1c1c1c,#000);
 color:white;
-font-family:Arial;
+font-family:Arial, Helvetica, sans-serif;
 display:flex;
 flex-direction:column;
 align-items:center;
 justify-content:center;
 height:100vh;
+margin:0;
+}
+
+h1{
+letter-spacing:4px;
+margin-bottom:40px;
+font-size:28px;
+}
+
+#radio{
+display:flex;
+flex-direction:column;
+align-items:center;
 }
 
 #dial{
-width:200px;
-height:200px;
+
+width:300px;
+height:300px;
+
 border-radius:50%;
-background:#444;
+
+background:linear-gradient(145deg,#555,#111);
+
+box-shadow:
+inset 0 0 40px black,
+0 0 40px rgba(0,0,0,0.8);
+
 display:flex;
 align-items:center;
 justify-content:center;
+
 cursor:pointer;
-transition: transform 0.8s ease;
+
+transition: transform 1s cubic-bezier(.2,.8,.2,1);
+
 }
 
-#pointer{
-width:10px;
-height:80px;
-background:white;
+#needle{
+
+width:6px;
+height:130px;
+
+background:#ffd000;
+
+border-radius:3px;
+
+box-shadow:0 0 10px #ffd000;
+
 }
 
 #info{
+
 margin-top:30px;
+
 font-size:18px;
+
 text-align:center;
+
+opacity:0.9;
+
 }
 
 audio{
+
 margin-top:20px;
+
 }
 
 </style>
@@ -52,17 +94,25 @@ margin-top:20px;
 
 <body>
 
-<h1>📻 Dial Mundial</h1>
+<div id="radio">
+
+<h1>📻 Simon International Dial</h1>
 
 <div id="dial" onclick="girarDial()">
-<div id="pointer"></div>
+
+<div id="needle"></div>
+
 </div>
 
 <div id="info">
-Toca el dial para escuchar una radio del mundo
+
+Toca el dial para sintonizar una radio del mundo
+
 </div>
 
 <audio id="player" controls autoplay></audio>
+
+</div>
 
 <script>
 
@@ -80,7 +130,7 @@ const res = await fetch("/random-radio")
 const data = await res.json()
 
 document.getElementById("info").innerText =
-data.name + " - " + data.city + ", " + data.country
+data.name + " — " + data.city + ", " + data.country
 
 const player = document.getElementById("player")
 
